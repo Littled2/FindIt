@@ -1,0 +1,77 @@
+.form {
+
+    --form-spacing: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formItem {
+    display: flex;
+    flex-direction: column;
+    gap: var(--form-spacing);
+}
+
+.formItem > input[type=text],
+.formItem > input[type=password],
+.formItem > input[type=email],
+.formItem > input[type=number],
+.formItem > select,
+.formItem > textarea {
+    padding: 0.8rem 1.4rem;
+    border-radius: 8px;
+    border: 1px rgb(195, 195, 195) solid;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.formItem > input[type=text]:focus,
+.formItem > input[type=password]:focus,
+.formItem > input[type=number]:focus,
+.formItem > select:focus,
+.formItem > textarea:focus {
+    box-shadow: rgb(254 76 36) 0px 0px 0px 1px;
+    outline: none;   
+}
+
+.formItem > textarea {
+    resize: vertical;
+    height: 6rem;
+    font-family: inherit;
+}
+
+.form .submitCont {
+    display: flex;
+    justify-content: right;
+    gap: 18px;
+    padding-top: 24px;
+}
+
+.form [type=submit] {
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: rgb(36, 36, 36);
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+    background-color: var(--tertiary);
+    padding: 0.8rem 1.4rem;
+    border: none;
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    font-family: inherit;
+}
+
+.form [type=submit]:hover {
+    background-color: rgb(0, 82, 101);
+}
+
+.form .formRow {
+    display: flex;
+    gap: var(--form-spacing);
+    align-items: center;
+}
+
+.form .formRow > .formItem {
+    flex: 1;
+}
