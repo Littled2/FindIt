@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      args:
+        PB_VERSION: ${PB_VERSION:-0.22.18}
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-3601}:8090"
+    volumes:
+      - ./backend/pb_data:/pb/pb_data
+      - ./backend/pb_migrations:/pb/pb_migrations
+      - ./backend/pb_hooks:/pb/pb_hooks:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_POCKETBASE_URL: ${POCKETBASE_URL:?Set POCKETBASE_URL in .env (see .env.example)}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3600}:3000"
+    depends_on:
+      - backend

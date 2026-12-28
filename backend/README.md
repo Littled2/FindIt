@@ -1,8 +1,7 @@
-# Pocketbase backend for home-storage-frontend
+# FindIt backend
 
-## Get started
+PocketBase 0.22.x. See the [main README](../README.md) for setup.
 
-1. Download the Pocketbase executable from pocketbase.io
-2. Put the file in the root of this repository.
-3. Start the server by running the `pocketbase serve`.
-4. Connect the frontend to the backend by adjusting the `BASE_URL` variable of the `contexts/pocketContext.jsx` file in home-storage-frontend.
+- `pb_hooks/`: gives each new user default label print settings
+- `pb_migrations/`: the database schema
+- `pb_data/`: the database and uploaded photos (never commit this)

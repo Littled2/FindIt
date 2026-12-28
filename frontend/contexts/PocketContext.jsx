@@ -14,11 +14,8 @@ import {jwtDecode} from "jwt-decode";
 import ms from "ms";
 import { useRouter } from "next/navigation";
 
-// const BASE_URL = "http://127.0.0.1:8090";
-// const BASE_URL = "http://localhost:8090";
-// const BASE_URL = "http://192.168.1.169:8090";
-const BASE_URL = "http://192.168.1.160:3601";
-// const BASE_URL = "http://192.168.43.9:8090"
+// Set at build time, see .env.example in the repo root
+const BASE_URL = process.env.NEXT_PUBLIC_POCKETBASE_URL || "http://127.0.0.1:8090";
 
 const fiveMinutesInMs = ms("5 minutes");
 const twoMinutesInMs = ms("2 minutes");
